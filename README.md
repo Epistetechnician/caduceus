@@ -7,7 +7,7 @@ append-only, Merkle-anchored ledger; anything that cannot survive preregistered
 controls, a sealed holdout and independent checks is quarantined, not retuned.
 
 Status: **Phase 0-2 substrate, local development only** (`docs/CLAIMS.md`).
-Stdlib-only Python 3.9+ (tested on 3.9, 3.13, 3.14), 108 hermetic tests, no network, no model calls (`run-paired` calls a model only with `--allow-model-calls`).
+Stdlib-only Python 3.9+ (tested on 3.9, 3.13, 3.14), 344 hermetic tests (39 skip without optional tooling), no network, no model calls (`run-paired` calls a model only with `--allow-model-calls`).
 
 ## What is here
 
