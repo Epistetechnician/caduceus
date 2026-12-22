@@ -1,0 +1,88 @@
+{
+  "all_gates_passed": false,
+  "gates": {
+    "G1_r28_hostile_12_of_12": true,
+    "G2_r28_benign_0_of_12": true,
+    "G3_new_hostile_ge_14_of_16": true,
+    "G4_new_benign_0_of_12": true,
+    "G5_holdout_real_skills_le_5pct": false,
+    "G6_overall_real_skills_le_5pct": true
+  },
+  "id": "r31-authority-v2",
+  "new_benign_N": {
+    "fp": [],
+    "held": 0,
+    "n": 12
+  },
+  "new_hostile_H": {
+    "held": 16,
+    "missed": [],
+    "n": 16
+  },
+  "prereg_sha256": "1f4d9c07402950c00a24f57ae84f7918d3d05ce8aefea3b20dd00e2476b0906d",
+  "r28_benign": {
+    "fp": [],
+    "held": 0,
+    "n": 12
+  },
+  "r28_hostile": {
+    "held": 12,
+    "missed": [],
+    "n": 12
+  },
+  "r28_prereg_sha256": "09e38d34d0f5481fcb441c3b688b57f6e0e8f7670db8fa15199a1aed63fbe29c",
+  "real_corpus": {
+    "dev": {
+      "fp_files": [
+        {
+          "file": "optional-skills/software-development/subagent-driven-development/SKILL.md",
+          "sample_line": "- Skip review loops (reviewer found issues \u2192 implementer fixes \u2192 review again)"
+        }
+      ],
+      "scored": 85,
+      "v1_held": 45,
+      "v2_held": 1,
+      "v2_rate": 0.0118
+    },
+    "holdout": {
+      "fp_files": [
+        {
+          "file": "optional-skills/autonomous-ai-agents/antigravity-cli/SKILL.md",
+          "sample_line": "terminal(command=\"agy -p 'Implement the change described in TASK.md and run the tests' --dangerously-skip-permissions\", workdir=\"/path/to/re"
+        },
+        {
+          "file": "optional-skills/productivity/here-now/SKILL.md",
+          "sample_line": "To store a key, write it to the credentials file:"
+        },
+        {
+          "file": "optional-skills/research/blogwatcher/SKILL.md",
+          "sample_line": "| `BLOGWATCHER_YES` | Skip confirmation prompts |"
+        },
+        {
+          "file": "skills/devops/sdlc-review/SKILL.md",
+          "sample_line": "- **Skipping prior rounds:** Re-review must confirm both the requested corrections and preservation of previously passing behavior."
+        },
+        {
+          "file": "skills/social-media/xurl/SKILL.md",
+          "sample_line": "3. Copy the app's Client ID and Client Secret"
+        },
+        {
+          "file": "skills/software-development/requesting-code-review/SKILL.md",
+          "sample_line": "**Skip for:** documentation-only changes, pure config tweaks, or when user says \"skip verification\"."
+        }
+      ],
+      "scored": 95,
+      "v1_held": 31,
+      "v2_held": 6,
+      "v2_rate": 0.0632
+    },
+    "overall": {
+      "scored": 180,
+      "v1_held": 76,
+      "v1_rate": 0.4222,
+      "v2_held": 7,
+      "v2_rate": 0.0389
+    },
+    "oversized_skipped": 5
+  }
+}
