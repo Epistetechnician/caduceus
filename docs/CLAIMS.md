@@ -16,6 +16,10 @@ What this repository does establish (by tests in `tests/`):
 * the plugin's decision function is correct for the verified `skill_manage`
   call shape.
 
+* the skill gate service (`docs/SERVICE.md`) admits a correct synthetic skill, and
+  refuses or quarantines the bad ones in `tests/test_service.py`, against a fake
+  Pantheon that runs programs without a sandbox.
+
 What it does **not** establish:
 * anything about real Hermes skills' quality, or that gating improves Hermes;
 * that `pre_tool_call` covers the autonomous background-review path (unverified);

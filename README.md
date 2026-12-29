@@ -11,7 +11,7 @@ Hermes proposes skill changes; a deterministic admission core decides. Every can
 
 - **Runtime:** Stdlib-only Python 3.9+ (tested on 3.9, 3.13, 3.14) — zero third-party dependencies, no network calls, no model calls in the admission core.
 - **Status:** Phase 0–2 substrate, local development only (see [`docs/CLAIMS.md`](docs/CLAIMS.md) and [`docs/PHASES.md`](docs/PHASES.md)).
-- **Hermetic test suite:** 52 tests covering canonical encoding, Merkle inclusion/consistency proofs, independent readback verification, admission lanes, sandboxed apply/rollback, and the Hermes plugin hook.
+- **Hermetic test suite:** 59 tests covering canonical encoding, Merkle inclusion/consistency proofs, independent readback verification, admission lanes, sandboxed apply/rollback, and the Hermes plugin hook.
 
 ---
 
@@ -27,6 +27,8 @@ Hermes proposes skill changes; a deterministic admission core decides. Every can
 | **Refinery** | `caduceus/refinery.py` | Sandbox-only apply with single-use expiring capability, snapshot, apply-time revalidation, and auto-rollback |
 | **Hermes Seam** | `plugin/caduceus_governance/`, `audit.py`, `freshness.py` | `pre_tool_call` gate on `skill_manage` (`observe` by default); read-only install inventory; Merkle anchor for Hermes' curator ledger |
 
+The `caduceus_service` package runs this core as a local service that tests real skills in Pantheon's sandbox. See [`docs/SERVICE.md`](docs/SERVICE.md).
+
 ### Core Safety Invariants
 
 1. **Models propose; deterministic code decides.** The admission core never calls an LLM and always keeps `grants_authority=False`.
@@ -40,8 +42,8 @@ Hermes proposes skill changes; a deterministic admission core decides. Every can
 ## Quickstart
 
 ```sh
-# 1. Verify syntax and run all 52 hermetic tests
-python3 -m compileall -q caduceus plugin tests
+# 1. Verify syntax and run all 59 hermetic tests
+python3 -m compileall -q caduceus caduceus_service plugin tests
 python3 -m unittest discover -s tests -t .
 
 # 2. Run the 7-scenario end-to-end sandbox demo
@@ -92,6 +94,7 @@ Claim ceiling: **`LocalDevelopmentEvidenceOnly`** (see [`docs/CLAIMS.md`](docs/C
 
 | Document | Contents |
 |---|---|
+| [`docs/SERVICE.md`](docs/SERVICE.md) | The skill gate service: requests, how a skill gets in, limits |
 | [`docs/PRD.md`](docs/PRD.md) | Design baseline (v2.1) with research and code references |
 | [`docs/PRD_AMENDMENTS.md`](docs/PRD_AMENDMENTS.md) | Design changes made after inspecting real Hermes interfaces |
 | [`docs/HERMES_INTERFACES.md`](docs/HERMES_INTERFACES.md) | Verified integration facts and open questions |
