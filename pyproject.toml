@@ -15,4 +15,4 @@ dependencies = []
 caduceus = "caduceus.cli:main"
 
 [tool.setuptools]
-packages = ["caduceus"]
+packages = ["caduceus", "caduceus_service"]

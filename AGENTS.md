@@ -3,6 +3,8 @@
 State slice: `caduceus-phase1-substrate-v1`. Claim ceiling: `LocalDevelopmentEvidenceOnly`.
 
 * Python standard library only. No network, no model calls, no new dependencies.
+  `caduceus_service/` is the one exception for network: it listens on loopback and
+  calls Pantheon. It also runs `openssl` for signatures. Never import it from `caduceus/`.
 * Never write inside a real Hermes home (`~/.hermes` or `$HERMES_HOME`). The
   Refinery refuses it; `audit` and `anchor-curator` are read-only. Tests use
   temporary directories.
@@ -21,7 +23,7 @@ State slice: `caduceus-phase1-substrate-v1`. Claim ceiling: `LocalDevelopmentEvi
 
 Validation:
 ```sh
-python3 -m compileall -q caduceus plugin tests
+python3 -m compileall -q caduceus caduceus_service plugin tests
 python3 -m unittest discover -s tests -t . -v
 python3 -m caduceus demo --out "$(mktemp -d)/demo" && python3 -m caduceus verify-ledger <that>/ledger.jsonl
 ```
