@@ -1,0 +1,69 @@
+# Packs Caduceus, which is plain Python, and signs it with this workflow's own identity. Run it on main to make a build that can be deployed.
+# Building and signing are separate jobs, so code that runs during a build cannot use the signing identity.
+name: Signed Build
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/signed-build.yml
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Pack the source and write the checksum
+        run: |
+          set -euo pipefail
+          mkdir dist
+          git archive --format=tar -o dist/caduceus.tar HEAD caduceus caduceus_service LICENSE NOTICE
+          cd dist && sha256sum caduceus.tar > SHA256SUMS
+
+      - name: Check that the packed service loads
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/packed"
+          tar -xf dist/caduceus.tar -C "$RUNNER_TEMP/packed"
+          cd "$RUNNER_TEMP/packed" && python3 -B -c "import caduceus, caduceus_service.gate"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: unsigned
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: unsigned
+          path: dist
+
+      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+
+      - name: Check and sign
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          cosign sign-blob --yes --output-signature caduceus.tar.sig --output-certificate caduceus.tar.pem caduceus.tar
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: caduceus
+          path: dist/
+          if-no-files-found: error
